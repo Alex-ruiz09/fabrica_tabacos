@@ -1,0 +1,183 @@
+:root {
+  --login-background: #0b0705;
+  --login-panel: #160e08;
+  --login-input: #0c0806;
+  --login-gold: #c88605;
+  --login-gold-light: #d99a19;
+  --login-border: #49300e;
+  --login-text: #eee8df;
+}
+
+html,
+body,
+#app {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+html body {
+  display: block;
+  min-height: 100vh;
+  color: var(--login-text);
+  background:
+    radial-gradient(ellipse at center 45%, rgba(96, 45, 18, 0.18), transparent 42%),
+    radial-gradient(ellipse at center, #1a0d07 0%, var(--login-background) 65%);
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+html body #app {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.bg-gray-100 {
+  background:
+    radial-gradient(ellipse at center 45%, rgba(96, 45, 18, 0.18), transparent 42%),
+    radial-gradient(ellipse at center, #1a0d07 0%, var(--login-background) 65%);
+}
+
+.card {
+  width: 100%;
+  max-width: 383px;
+  position: relative;
+  padding: 32px;
+  border: 1px solid var(--login-border);
+  background: linear-gradient(135deg, rgba(29, 17, 9, 0.95), rgba(18, 10, 6, 0.97));
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.text-tabaco-dark {
+  color: #f1ebe2;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.block {
+  display: block;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.input-field {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid #49321a;
+  outline: none;
+  background: var(--login-input);
+  color: var(--login-text);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  border-color: var(--login-gold);
+  box-shadow: 0 0 0 1px rgba(200, 134, 5, 0.12);
+}
+
+.input-field::placeholder {
+  color: #695d4e;
+}
+
+.bg-red-100 {
+  border: 1px solid rgba(220, 80, 60, 0.35);
+  background: rgba(120, 34, 24, 0.2);
+}
+
+.text-red-700 {
+  color: #f0a195;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.rounded {
+  border-radius: 3px;
+}
+
+.btn-primary {
+  min-height: 47px;
+  border: 1px solid #d09a20;
+  background: linear-gradient(90deg, #c48104, #c88a0c);
+  color: #120b04;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(90deg, #d69612, #dda11f);
+  box-shadow: 0 0 18px rgba(200, 134, 5, 0.15);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.w-full {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .card {
+    max-width: calc(100% - 32px);
+    padding: 27px 22px;
+  }
+}
