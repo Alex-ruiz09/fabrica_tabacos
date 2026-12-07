@@ -26,6 +26,30 @@ const router = createRouter({
       meta: { requiresAuth: true }
     },
     {
+      path: '/clientes',
+      name: 'clientes',
+      component: () => import('../components/ClientesView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/materias-primas',
+      name: 'materias-primas',
+      component: () => import('../components/MateriasPrimasView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/productos',
+      name: 'productos',
+      component: () => import('../components/ProductosView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
+      path: '/produccion',
+      name: 'produccion',
+      component: () => import('../components/ProduccionView.vue'),
+      meta: { requiresAuth: true }
+    },
+    {
       path: '/proveedores',
       name: 'proveedores',
       component: () => import('../components/ProvidersView.vue'),

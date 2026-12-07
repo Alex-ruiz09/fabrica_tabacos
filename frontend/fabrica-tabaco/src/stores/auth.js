@@ -29,6 +29,11 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
+  async function register(nombre, email, password, rol) {
+    const response = await api.post('/auth/signup', { nombre, email, password, rol });
+    return response.data;
+  }
+
   function logout() {
     user.value = null;
     token.value = null;
@@ -41,6 +46,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     userRole,
     login,
+    register,
     logout,
   };
 });

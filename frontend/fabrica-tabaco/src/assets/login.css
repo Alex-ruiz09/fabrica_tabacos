@@ -57,7 +57,7 @@ html body #app {
     radial-gradient(ellipse at center, #1a0d07 0%, var(--login-background) 65%);
 }
 
-.card {
+.login-card {
   width: 100%;
   max-width: 383px;
   position: relative;
@@ -137,6 +137,15 @@ html body #app {
   color: #f0a195;
 }
 
+.bg-green-100 {
+  border: 1px solid rgba(95, 160, 95, 0.35);
+  background: rgba(36, 100, 46, 0.2);
+}
+
+.text-green-700 {
+  color: #a7d6a1;
+}
+
 .p-3 {
   padding: 0.75rem;
 }
@@ -175,8 +184,28 @@ html body #app {
   width: 100%;
 }
 
+.account-toggle {
+  margin: 20px 0 0;
+  color: #b7aa99;
+  font-size: 13px;
+  text-align: center;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--login-gold-light);
+  font: inherit;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 480px) {
-  .card {
+  .login-card {
     max-width: calc(100% - 32px);
     padding: 27px 22px;
   }

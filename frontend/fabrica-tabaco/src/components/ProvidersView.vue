@@ -267,14 +267,22 @@ onMounted(loadData)
           <span aria-hidden="true">🛒</span>
           <span>Ventas</span>
         </RouterLink>
-        <a class="providers-nav-item" href="/#stock">
+        <RouterLink class="providers-nav-item" to="/clientes">
+          <span aria-hidden="true">♙</span>
+          <span>Clientes</span>
+        </RouterLink>
+        <RouterLink class="providers-nav-item" to="/productos">
+          <span aria-hidden="true">▣</span>
+          <span>Productos terminados</span>
+        </RouterLink>
+        <RouterLink class="providers-nav-item" to="/materias-primas">
           <span aria-hidden="true">◒</span>
           <span>Materias primas</span>
-        </a>
-        <a class="providers-nav-item" href="/#production">
+        </RouterLink>
+        <RouterLink class="providers-nav-item" to="/produccion">
           <span aria-hidden="true">♜</span>
           <span>Producción</span>
-        </a>
+        </RouterLink>
         <RouterLink class="providers-nav-item active" to="/proveedores" aria-current="page">
           <span aria-hidden="true">♧</span>
           <span>Proveedores</span>
@@ -377,6 +385,9 @@ onMounted(loadData)
                   {{ material.nombre }} ({{ material.unidad_medida }})
                 </option>
               </select>
+              <small v-if="!materiasPrimas.length">
+                No hay materias primas registradas. Crea una antes de ingresar un lote.
+              </small>
             </label>
             <label>Proveedor
               <select v-model="lotForm.proveedor_id">

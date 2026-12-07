@@ -176,18 +176,26 @@ onMounted(loadDashboard)
           <span class="icon" aria-hidden="true">🛒</span>
           <span>Ventas</span>
         </RouterLink>
+        <RouterLink class="menu-item" to="/clientes">
+          <span class="icon" aria-hidden="true">♙</span>
+          <span>Clientes</span>
+        </RouterLink>
+        <RouterLink class="menu-item" to="/productos">
+          <span class="icon" aria-hidden="true">▣</span>
+          <span>Productos terminados</span>
+        </RouterLink>
         <RouterLink class="menu-item" to="/proveedores">
           <span class="icon" aria-hidden="true">♧</span>
           <span>Proveedores</span>
         </RouterLink>
-        <a class="menu-item" href="#stock">
+        <RouterLink class="menu-item" to="/materias-primas">
           <span class="icon" aria-hidden="true">◒</span>
           <span>Materias primas</span>
-        </a>
-        <a class="menu-item" href="#production">
+        </RouterLink>
+        <RouterLink class="menu-item" to="/produccion">
           <span class="icon" aria-hidden="true">♜</span>
           <span>Producción</span>
-        </a>
+        </RouterLink>
         <a class="menu-item" href="#lots">
           <span class="icon" aria-hidden="true">◇</span>
           <span>Lotes por vencer</span>

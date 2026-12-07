@@ -298,18 +298,26 @@ onMounted(loadView)
           <span class="sales-nav-icon" aria-hidden="true">🛒</span>
           <span>Ventas</span>
         </RouterLink>
+        <RouterLink class="sales-nav-item" to="/clientes">
+          <span class="sales-nav-icon" aria-hidden="true">♙</span>
+          <span>Clientes</span>
+        </RouterLink>
+        <RouterLink class="sales-nav-item" to="/productos">
+          <span class="sales-nav-icon" aria-hidden="true">▣</span>
+          <span>Productos terminados</span>
+        </RouterLink>
         <RouterLink class="sales-nav-item" to="/proveedores">
           <span class="sales-nav-icon" aria-hidden="true">♧</span>
           <span>Proveedores</span>
         </RouterLink>
-        <a class="sales-nav-item" href="/#stock">
+        <RouterLink class="sales-nav-item" to="/materias-primas">
           <span class="sales-nav-icon" aria-hidden="true">◒</span>
           <span>Materias primas</span>
-        </a>
-        <a class="sales-nav-item" href="/#production">
+        </RouterLink>
+        <RouterLink class="sales-nav-item" to="/produccion">
           <span class="sales-nav-icon" aria-hidden="true">♜</span>
           <span>Producción</span>
-        </a>
+        </RouterLink>
       </nav>
 
       <div class="sales-sidebar-motto" aria-hidden="true">

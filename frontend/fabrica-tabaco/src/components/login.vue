@@ -6,28 +6,36 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 // Variables reactivas del formulario
+const nombre = ref('')
 const email = ref('')
 const password = ref('')
+const rol = ref('bodega')
 const errorMessage = ref('')
+const successMessage = ref('')
 const isLoading = ref(false)
+const isRegistering = ref(false)
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-const handleLogin = async () => {
-  // 1. Limpiar errores previos
+const handleSubmit = async () => {
   errorMessage.value = ''
+  successMessage.value = ''
   isLoading.value = true
 
   try {
-    // 2. Llamar a la acción de Pinia (que a su vez llama a la API)
-    await authStore.login(email.value, password.value)
+    if (isRegistering.value) {
+      await authStore.register(nombre.value, email.value, password.value, rol.value)
+      successMessage.value = 'Cuenta creada. Ya puedes iniciar sesión con tu correo y contraseña.'
+      isRegistering.value = false
+      password.value = ''
+      return
+    }
 
-    // 3. Si el login es exitoso, redirigir al dashboard
+    await authStore.login(email.value, password.value)
     router.push('/')
     
   } catch (error) {
-    // 4. Manejo de errores (Credenciales incorrectas, usuario inactivo, etc.)
     if (error.response && error.response.data && error.response.data.error) {
       errorMessage.value = error.response.data.error
     } else {
@@ -37,36 +45,80 @@ const handleLogin = async () => {
     isLoading.value = false
   }
 }
+
+const toggleMode = () => {
+  isRegistering.value = !isRegistering.value
+  errorMessage.value = ''
+  successMessage.value = ''
+  password.value = ''
+}
 </script>
 
 <template>
   <div class="flex items-center justify-center min-h-screen bg-gray-100">
-    <div class="card w-full max-w-md">
-      <h2 class="text-2xl font-bold text-center mb-6 text-tabaco-dark">Iniciar Sesión</h2>
+    <div class="login-card w-full max-w-md">
+      <h2 class="text-2xl font-bold text-center mb-6 text-tabaco-dark">
+        {{ isRegistering ? 'Crear cuenta' : 'Iniciar Sesión' }}
+      </h2>
       
-      <!-- Mensaje de error -->
       <div v-if="errorMessage" class="bg-red-100 text-red-700 p-3 rounded mb-4 text-sm">
         {{ errorMessage }}
       </div>
+      <div v-if="successMessage" class="bg-green-100 text-green-700 p-3 rounded mb-4 text-sm">
+        {{ successMessage }}
+      </div>
 
-      <form @submit.prevent="handleLogin">
+      <form @submit.prevent="handleSubmit">
+        <div v-if="isRegistering" class="mb-4">
+          <label class="block text-sm font-medium mb-1" for="nombre">Nombre</label>
+          <input
+            id="nombre"
+            v-model="nombre"
+            type="text"
+            required
+            maxlength="120"
+            autocomplete="name"
+            class="input-field"
+            placeholder="Tu nombre"
+          />
+        </div>
+
+        <div v-if="isRegistering" class="mb-4">
+          <label class="block text-sm font-medium mb-1" for="rol">Tipo de usuario</label>
+          <select
+            id="rol"
+            v-model="rol"
+            required
+            class="input-field"
+          >
+            <option value="bodega">Bodega</option>
+            <option value="produccion">Producción</option>
+          </select>
+        </div>
+
         <div class="mb-4">
-          <label class="block text-sm font-medium mb-1">Correo Electrónico</label>
+          <label class="block text-sm font-medium mb-1" for="email">Correo Electrónico</label>
           <input 
+            id="email"
             v-model="email" 
             type="email" 
             required 
+            maxlength="255"
+            autocomplete="email"
             class="input-field" 
-            placeholder="admin@fabrica.com"
+            placeholder="tu@correo.com"
           />
         </div>
 
         <div class="mb-6">
-          <label class="block text-sm font-medium mb-1">Contraseña</label>
+          <label class="block text-sm font-medium mb-1" for="password">Contraseña</label>
           <input 
+            id="password"
             v-model="password" 
             type="password" 
             required 
+            :minlength="isRegistering ? 6 : undefined"
+            :autocomplete="isRegistering ? 'new-password' : 'current-password'"
             class="input-field" 
             placeholder="••••••••"
           />
@@ -78,9 +130,16 @@ const handleLogin = async () => {
           :disabled="isLoading"
         >
           <span v-if="isLoading">Cargando...</span>
-          <span v-else>Ingresar</span>
+          <span v-else>{{ isRegistering ? 'Crear cuenta' : 'Ingresar' }}</span>
         </button>
       </form>
+
+      <p class="account-toggle">
+        {{ isRegistering ? '¿Ya tienes una cuenta?' : '¿No tienes una cuenta?' }}
+        <button type="button" class="text-button" @click="toggleMode">
+          {{ isRegistering ? 'Inicia sesión' : 'Regístrate' }}
+        </button>
+      </p>
     </div>
   </div>
 </template>
